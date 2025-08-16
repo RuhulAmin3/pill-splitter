@@ -5,7 +5,7 @@ import type { PillType } from "../types";
  * This hook manages the complex logic of splitting pills into smaller pieces
  * or repositioning them based on mouse click position
  */
-export default function usePillSplitting({
+export default function usePillInteraction({
   pills,
   setPills,
   mousePos,
@@ -20,7 +20,7 @@ export default function usePillSplitting({
    * Main function that handles pill splitting or repositioning based on mouse position
    * Determines whether to split pills or reposition them based on intersection logic
    */
-  const handleSplitOrReposition = () => {
+  const performPillInteraction = () => {
     // Get the current mouse position as reference lines for splitting
     const verticalLine = mousePos.x;
     const horizontalLine = mousePos.y;
@@ -224,5 +224,5 @@ export default function usePillSplitting({
     setIsDragging(false);
   };
 
-  return { handleSplitOrReposition };
+  return { performPillInteraction };
 }

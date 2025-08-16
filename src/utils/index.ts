@@ -3,7 +3,7 @@
  * Creates an RGBA color with random RGB values and 60% opacity
  * @returns CSS rgba color string
  */
-export const getRandomColor = () => {
+export const generateRandomColor = () => {
   // Generate random RGB values (0-255)
   const r = Math.floor(Math.random() * 256);
   const g = Math.floor(Math.random() * 256);

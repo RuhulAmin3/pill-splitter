@@ -1,4 +1,4 @@
-import PillCanvas from "./components/PillCanvas";
+import PillEditor from "./components/PillEditor";
 
 /**
  * Main application component
@@ -7,7 +7,7 @@ import PillCanvas from "./components/PillCanvas";
 const App = () => {
   return (
     <div className="h-screen bg-[#cbe1f7] overflow-hidden">
-      <PillCanvas />
+      <PillEditor />
     </div>
   );
 };

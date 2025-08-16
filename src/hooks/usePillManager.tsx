@@ -6,15 +6,15 @@ import type { PillType } from "../types";
  * Provides state management for the collection of pills and their position updates
  * @param setIsDragging - Function to update the global dragging state
  */
-export default function usePillDragging(setIsDragging: (v: boolean) => void) {
+export default function usePillManager(setIsDragging: (v: boolean) => void) {
   const [pills, setPills] = useState<PillType[]>([]);
 
-  const updatePill = (id: string, x: number, y: number) => {
+  const movePill = (id: string, x: number, y: number) => {
     setIsDragging(true);
     setPills((prev) =>
       prev.map((pill) => (pill.id === id ? { ...pill, x, y } : pill))
     );
   };
 
-  return { pills, setPills, updatePill };
+  return { pills, setPills, movePill };
 }

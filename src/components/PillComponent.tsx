@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useMouseDrag } from "../hooks";
+import { useDraggablePill } from "../hooks";
 import type { PillType } from "../types";
 
 type Props = {
@@ -11,15 +11,15 @@ type Props = {
  * Individual pill component that renders a single pill with drag functionality
  * Handles visual representation including dynamic border radius based on split state
  */
-const Pill = ({ pill, onDrag }: Props) => {
+const PillComponent = ({ pill, onDrag }: Props) => {
   const pillRef = useRef<HTMLDivElement>(null);
-  const { getBorderRadius, handleMouseDown } = useMouseDrag({ pill, onDrag });
-  const radii = getBorderRadius();
+  const { calculateBorderRadius, startDragging } = useDraggablePill({ pill, onDrag });
+  const radii = calculateBorderRadius();
 
   return (
     <div
       ref={pillRef}
-      onMouseDown={handleMouseDown}
+      onMouseDown={startDragging}
       className="absolute border border-black"
       style={{
         top: pill.y,
@@ -42,4 +42,4 @@ const Pill = ({ pill, onDrag }: Props) => {
   );
 };
 
-export default Pill;
+export default PillComponent;

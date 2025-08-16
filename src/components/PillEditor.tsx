@@ -1,15 +1,11 @@
 import { useRef } from "react";
-import Pill from "./Pill";
+import PillComponent from "./PillComponent";
 
-import {
-  useDrawing,
-  usePillDragging,
-  usePillSplitting,
-} from "../hooks";
+import { usePillCreator, usePillManager, usePillInteraction } from "../hooks";
 import type { PillType } from "../types";
-import { getRandomColor } from "../utils";
+import { generateRandomColor } from "../utils";
 
-const PillCanvas = () => {
+const PillEditor = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const {
@@ -23,18 +19,18 @@ const PillCanvas = () => {
     setStart,
     preview,
     setPreview,
-  } = useDrawing();
+  } = usePillCreator();
 
-  const { pills, setPills, updatePill } = usePillDragging(setIsDragging);
+  const { pills, setPills, movePill } = usePillManager(setIsDragging);
 
-  const { handleSplitOrReposition } = usePillSplitting({
+  const { performPillInteraction } = usePillInteraction({
     pills,
     setPills,
     mousePos,
     setIsDragging,
   });
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handleCanvasMouseMove = (e: React.MouseEvent) => {
     const x = e.clientX;
     const y = e.clientY;
     setMousePos({ x, y });
@@ -58,19 +54,19 @@ const PillCanvas = () => {
     }
   };
 
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handleCanvasMouseDown = (e: React.MouseEvent) => {
     if (e.target !== containerRef.current) return;
     setIsDrawing(true);
     setIsDragging(false);
     setStart({ x: e.clientX, y: e.clientY });
   };
 
-  const handleMouseUp = () => {
+  const handleCanvasMouseUp = () => {
     if (isDrawing && preview && preview.width >= 40 && preview.height >= 40) {
       const newPill: PillType = {
         ...preview,
         id: crypto.randomUUID(),
-        color: getRandomColor(),
+        color: generateRandomColor(),
         splitLeft: false,
         splitRight: false,
         splitTop: false,
@@ -82,22 +78,22 @@ const PillCanvas = () => {
     setPreview(null);
   };
 
-  const handleClick = () => {
+  const handleCanvasClick = () => {
     if (isDragging) {
       setIsDragging(false);
       return;
     }
-    handleSplitOrReposition();
+    performPillInteraction();
   };
 
   return (
     <div
       ref={containerRef}
       className="relative w-full h-full cursor-crosshair"
-      onMouseMove={handleMouseMove}
-      onMouseDown={handleMouseDown}
-      onMouseUp={handleMouseUp}
-      onClick={handleClick}
+      onMouseMove={handleCanvasMouseMove}
+      onMouseDown={handleCanvasMouseDown}
+      onMouseUp={handleCanvasMouseUp}
+      onClick={handleCanvasClick}
     >
       {/* Vertical Guide Line */}
       <div
@@ -137,10 +133,10 @@ const PillCanvas = () => {
 
       {/* Pills */}
       {pills.map((pill) => (
-        <Pill key={pill.id} pill={pill} onDrag={updatePill} />
+        <PillComponent key={pill.id} pill={pill} onDrag={movePill} />
       ))}
     </div>
   );
 };
 
-export default PillCanvas;
+export default PillEditor;
